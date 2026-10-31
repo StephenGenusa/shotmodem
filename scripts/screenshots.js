@@ -119,6 +119,47 @@ async function zoomComparison(browser, panels) {
   return buf;
 }
 
+/**
+ * Renders the "How it works" pipeline diagram as a static PNG. (A Mermaid
+ * block in the README would get GitHub's pan/zoom controls drawn over it.)
+ */
+async function pipelineDiagram(browser) {
+  const page = await browser.newPage({ viewport: { width: 1000, height: 600 }, deviceScaleFactor: 2 });
+  const steps = (items) => items.map(([title, sub], i) =>
+    `${i ? '<div class="arrow">→</div>' : ''}<div class="step"><b>${title}</b><span>${sub}</span></div>`).join('');
+  await page.setContent(`<!DOCTYPE html><html><head><style>
+    body { margin: 0; padding: 28px; background: #0d1117; color: #c9d1d9;
+           font: 15px/1.35 system-ui, sans-serif; display: inline-flex; flex-direction: column;
+           align-items: stretch; gap: 6px; }
+    .lane { border: 1px solid #30363d; border-radius: 12px; padding: 14px 16px 18px; background: #161b22; }
+    .lane h3 { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em;
+               text-transform: uppercase; color: #8b949e; }
+    .row { display: flex; align-items: stretch; gap: 8px; }
+    .row .arrow { align-self: center; }
+    .step { width: 128px; min-height: 70px; padding: 10px; box-sizing: border-box; border-radius: 8px;
+            background: #21262d; border: 1px solid #3d444d; display: flex; flex-direction: column;
+            justify-content: center; text-align: center; }
+    .step b { color: #e6edf3; font-weight: 600; }
+    .step span { color: #8b949e; font-size: 12.5px; margin-top: 3px; }
+    .arrow { color: #6e7681; font-size: 18px; }
+    .wire { display: flex; align-items: center; justify-content: center; gap: 10px; color: #3fb950;
+            font-size: 13px; font-weight: 600; padding: 2px 0; }
+    .wire .big { font-size: 24px; line-height: 1; }
+    .nb { white-space: nowrap; }
+  </style></head><body>
+    <div class="lane"><h3>Browser · remote app</h3><div class="row">${steps([
+      ['Data', 'bytes, JSON, records'], ['gzip', 'compress'], ['Chunk', 'frame-sized slices'],
+      ['Paint', 'pixel blocks on canvas']])}</div></div>
+    <div class="wire"><span>screenshot</span><span class="big">↓</span><span>PNG</span></div>
+    <div class="lane"><h3>Agent VM</h3><div class="row">${steps([
+      ['Detect', 'mode from sync word'], ['Decode', 'blocks to bytes'], ['Verify', 'chunk <span class="nb">SHA-256</span>'],
+      ['Reassemble', 'join + gunzip'], ['Verify', 'stream <span class="nb">SHA-256</span>']])}</div></div>
+  </body></html>`);
+  const buf = await page.locator('body').screenshot();
+  await page.close();
+  return buf;
+}
+
 async function main() {
   mkdirSync(outDir, { recursive: true });
   if (rawDir) mkdirSync(rawDir, { recursive: true });
@@ -161,6 +202,7 @@ async function main() {
     await maxPage.close();
 
     writeFileSync(join(outDir, 'blocks-zoom.png'), await zoomComparison(browser, panels));
+    writeFileSync(join(outDir, 'how-it-works.png'), await pipelineDiagram(browser));
   } finally {
     await browser.close();
   }

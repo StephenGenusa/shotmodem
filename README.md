@@ -66,21 +66,7 @@ Up close, each block's colour carries the data:
 
 ## How it works
 
-```mermaid
-flowchart LR
-    subgraph Browser["Browser (remote app)"]
-        A[Data<br>bytes / JSON / records] --> B[gzip]
-        B --> C[Split into<br>frame-sized chunks]
-        C --> D[Paint chunk as<br>pixel blocks on canvas]
-    end
-    D -- screenshot<br>PNG --> E
-    subgraph Agent["Agent VM"]
-        E[Autodetect mode<br>from sync word] --> F[Decode blocks<br>to bytes]
-        F --> G[Verify chunk<br>SHA-256]
-        G --> H[Reassemble +<br>gunzip]
-        H --> I[Verify stream<br>SHA-256]
-    end
-```
+<p align="center"><img src="docs/images/how-it-works.png" alt="Pipeline: in the browser, data is gzipped, split into frame-sized chunks and painted as pixel blocks; screenshots carry each frame as a PNG to the agent VM, which detects the mode from the sync word, decodes the blocks, verifies each chunk hash, reassembles and gunzips, then verifies the stream hash" width="820"></p>
 
 1. The agent injects `shotmodem.js` into the page (console paste, script tag or CDP `Runtime.evaluate`)
 2. Application code (or the agent) collects the data into an array
