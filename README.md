@@ -7,8 +7,8 @@ Encode bytes as coloured pixel blocks on a canvas, screenshot them, decode them 
   <a href="https://github.com/StephenGenusa/shotmodem/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/StephenGenusa/shotmodem/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/StephenGenusa/shotmodem/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/StephenGenusa/shotmodem?sort=semver"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/StephenGenusa/shotmodem"></a>
-  <img alt="Node.js >= 20" src="https://img.shields.io/badge/node-%E2%89%A520-339933?logo=nodedotjs&logoColor=white">
-  <img alt="Python >= 3.10" src="https://img.shields.io/badge/python%20decoder-%E2%89%A53.10-3776AB?logo=python&logoColor=white">
+  <img alt="Node.js 20 or later" src="https://img.shields.io/badge/node-%E2%89%A520-339933?logo=nodedotjs&logoColor=white">
+  <img alt="Python 3.10 or later" src="https://img.shields.io/badge/python%20decoder-%E2%89%A53.10-3776AB?logo=python&logoColor=white">
   <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20deps-0-brightgreen">
   <img alt="Bundle size" src="https://img.shields.io/badge/bundle-~44%20KB-informational">
 </p>
