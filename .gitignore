@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build output (attached to GitHub releases by the release workflow)
+dist/
+
+# Test and tool output
+test-results/
+playwright-report/
+blob-report/
+coverage/
+reports/
+.stryker-tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local AI-agent and editor settings
+.claude/
+CLAUDE.local.md
+javascript_engineer.md
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS clutter
+.DS_Store
+Thumbs.db

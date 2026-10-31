@@ -1,0 +1,49 @@
+{
+  "name": "shotmodem",
+  "version": "0.1.0",
+  "description": "Visual data-transfer library: encodes bytes as pixel blocks on a canvas for screenshot-based extraction by vision/computer-use agents",
+  "author": "Stephen Genusa",
+  "homepage": "https://github.com/StephenGenusa/shotmodem#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StephenGenusa/shotmodem.git"
+  },
+  "bugs": {
+    "url": "https://github.com/StephenGenusa/shotmodem/issues"
+  },
+  "type": "module",
+  "main": "dist/shotmodem.js",
+  "exports": {
+    ".": {
+      "import": "./src/shotmodem.js",
+      "require": "./dist/shotmodem.js"
+    },
+    "./decode": "./src/decode.js"
+  },
+  "scripts": {
+    "test": "node --test --experimental-vm-modules test/unit/*.test.js",
+    "pretest:e2e": "npm run build",
+    "test:e2e": "npx playwright test",
+    "pretest:python": "npm run build",
+    "test:python": "node scripts/test-python.js",
+    "test:all": "npm test && npm run test:e2e && npm run test:python",
+    "setup:browsers": "playwright install chromium",
+    "build": "node scripts/build.js",
+    "docs:screenshots": "node scripts/screenshots.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  },
+  "keywords": [
+    "visual-modem",
+    "canvas",
+    "screenshot",
+    "data-transfer",
+    "computer-use"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true
+}

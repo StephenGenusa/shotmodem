@@ -1,0 +1,36 @@
+name: Bug report
+description: Something doesn't encode, decode or verify correctly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: A minimal snippet (preset, data size, how the screenshot was captured).
+      render: js
+    validations:
+      required: true
+  - type: input
+    id: preset
+    attributes:
+      label: Preset / config
+      placeholder: "'max', or { levels: 256, blockSize: 2 }"
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS, device pixel ratio and capture tool
+      placeholder: Chromium 156, Ubuntu 24.04, DPR 1, Playwright canvas screenshot (PNG)
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output / `shotmodem.status()`
+      render: text
